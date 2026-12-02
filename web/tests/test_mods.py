@@ -281,6 +281,22 @@ def test_indexable_support_prefers_the_support_gem():
         == 'Socketed Gems are Supported by Level 20 Bloodlust'
     )
 
+def test_indexable_support_suffix_in_name_or_template():
+    """3.30.0.6 moved 輔助 out of the template and into the spliced name."""
+    assert (
+        tr('插槽中的寶石被等級 20 的 分裂輔助')
+        == 'Socketed Gems are Supported by Level 20 Fork'
+    )
+    assert (
+        tr('插槽中的寶石被等級 20 的 [SupportHypothermia::20|急凍輔助]')
+        == 'Socketed Gems are Supported by Level 20 Hypothermia'
+    )
+    assert (
+        tr('插槽中的寶石被等級 20 的 [SupportHypothermia::20|急凍輔助] 輔助')
+        == 'Socketed Gems are Supported by Level 20 Hypothermia'
+    )
+
+
 def test_eldritch_pinnacle_presence_prefix():
     """Eldritch implicits fold the presence condition into the API mod text."""
     assert (
