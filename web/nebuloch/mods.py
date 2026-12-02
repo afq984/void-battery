@@ -566,6 +566,24 @@ def translate_variants(mod, variants):
     return None
 
 
+def translate_indexable_gem(tc, position, value):
+    """Translate the gem name spliced into an indexable placeholder.
+
+    Through 3.30.0d the TW template supplied the support suffix itself
+    (`{1} 輔助`), so the name arrived bare.  From 3.30.0.6 the template ends at
+    `{1}` and the name carries its own suffix.  Accept both: a trailing
+    ` 輔助` captured by the placeholder is the old template's suffix.
+    """
+    if not tc.flags[position] & INDEXABLE_SUPPORT_FLAGS:
+        return names.translate_gem(value, support=False)
+    legacy = ' ' + names.SUPPORT_SUFFIX_TC
+    if value.endswith(legacy):
+        return names.translate_gem(value[: -len(legacy)], support=True)
+    if value.endswith(names.SUPPORT_SUFFIX_TC):
+        return names.translate_gem(value)
+    return names.translate_gem(value, support=True)
+
+
 def translate_indexable(mod, indexable):
     """Translate a line that splices a gem name in where a number would go.
 
@@ -577,9 +595,7 @@ def translate_indexable(mod, indexable):
             continue
         try:
             values = [
-                names.translate_gem(
-                    value, support=bool(tc.flags[position] & INDEXABLE_SUPPORT_FLAGS)
-                )
+                translate_indexable_gem(tc, position, value)
                 if position in tc.indexable
                 else value
                 for position, value in enumerate(match)
