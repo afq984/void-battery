@@ -1,0 +1,20 @@
+{
+  "name": "void-battery-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "compare": "node test/compare.ts",
+    "dev": "npm run build && wrangler dev",
+    "deploy:dev": "npm run build && wrangler deploy --env dev"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}
