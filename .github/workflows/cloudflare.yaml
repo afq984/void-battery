@@ -4,7 +4,8 @@
 # not upload it as an artifact or put it in the Actions cache (which rules out
 # setup-bazel's disk-cache here).
 #
-# Secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit), CLOUDFLARE_ACCOUNT_ID.
+# Deploys read CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID from the GitHub
+# environment they target, `dev` or `production`. See cloudflare/README.md.
 name: cloudflare
 
 on:
@@ -29,6 +30,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Empty for pull requests, which deploy nothing and get no secrets.
+    environment: ${{ github.event_name == 'schedule' && 'production' || inputs.environment || '' }}
     env:
       TARGET: ${{ github.event_name == 'schedule' && 'production' || inputs.environment }}
     steps:
