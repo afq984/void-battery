@@ -1,0 +1,12 @@
+{
+  "name": "void-battery",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Pages only. The game data is bundled into the script (see "rules"), so it
+  // has no URL. Never write it under dist/public.
+  "assets": { "directory": "dist/public" },
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": false }],
+  "observability": { "enabled": true },
+  "env": { "dev": { "name": "void-battery-dev" } }
+}

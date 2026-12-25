@@ -1,0 +1,37 @@
+<p>《流亡黯道 PoE》台服角色 POB（Path of Building）匯出工具</p>
+<form id="form" data-extension-id="{{extensionId}}" class="ui form">
+  <div class="inline fields">
+    <div class="inline field">
+        <label for="accountName">帳號</label>
+        <input type="text" id="accountName" name="accountName">
+    </div>
+    <div class="inline field">
+        <label for="character">角色名稱</label>
+        <input type="text" id="character" name="character">
+    </div>
+    <div class="field">
+      <input class="ui button" id="fsubmit" type="submit" value="送出">
+    </div>
+    <div class="field">
+      <span id="copyButton" data-clipboard-target="#pobcode" class="ui button" data-content="已複製">
+        複製
+      </span>
+    </div>
+  </div>
+</form>
+<div class="row" id="errors" hidden>
+  <div class="ui styled accordion">
+    <div class="title">
+      <i class="dropdown icon"></i>
+      <span id="errorCount"></span> 個無法翻譯的名稱或詞綴
+    </div>
+    <div class="content">
+      <ol id="errorList"></ol>
+    </div>
+  </div>
+  <hr style="border: none">
+</div>
+<div class="row">
+  <code id="pobcode" style="word-break: break-all; white-space: pre-line"></code>
+  <hr style="border: none">
+</div>
